@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedUz — Tibbiy Bilimlar O'zbek Tilida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --deep:    #0A4D5C;
+      --mid:     #1A7A8A;
+      --gold:    #D4A843;
+      --gold-lt: #F0D080;
+      --bg:      #F8FAFB;
+      --surface: #FFFFFF;
+      --muted:   #6B7E85;
+      --border:  #D8E4E8;
+      --text:    #1A2E35;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 77, 92, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      border-bottom: 1px solid rgba(212,168,67,.25);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: .6rem;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--deep); font-weight: 700;
+    }
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700;
+      color: #fff; letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none; font-size: .875rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--deep);
+      border: none; padding: .5rem 1.2rem;
+      border-radius: 6px; font-weight: 600; font-size: .875rem;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--deep) 0%, #0D6A7D 50%, #0A5566 100%);
+      display: flex; align-items: center;
+      padding: 7rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    /* molecule background pattern */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(212,168,67,.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .dna-rings {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      width: 520px; height: 520px; opacity: .07;
+      pointer-events: none;
+    }
+    .dna-rings circle { fill: none; stroke: var(--gold-lt); }
+
+    .hero-inner {
+      max-width: 1120px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(212,168,67,.15);
+      border: 1px solid rgba(212,168,67,.3);
+      border-radius: 100px;
+      padding: .3rem .9rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700; line-height: 1.18;
+      color: #fff; margin-bottom: 1.25rem;
+    }
+    .hero h1 em { color: var(--gold-lt); font-style: normal; }
+    .hero-lead {
+      color: rgba(255,255,255,.72);
+      font-size: 1.05rem; line-height: 1.7;
+      max-width: 480px; margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--deep);
+      padding: .75rem 1.8rem; border-radius: 8px;
+      font-weight: 700; font-size: .95rem;
+      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,67,.35); }
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,.3);
+      color: #fff; padding: .75rem 1.8rem; border-radius: 8px;
+      font-weight: 500; font-size: .95rem;
+      text-decoration: none; transition: border-color .2s, background .2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold); display: block;
+    }
+    .stat-label { font-size: .8rem; color: rgba(255,255,255,.55); letter-spacing: .04em; margin-top: .15rem; }
+
+    /* hero right: floating cards */
+    .hero-cards { position: relative; height: 420px; }
+    .hcard {
+      position: absolute; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(8px);
+      border-radius: 14px; padding: 1.2rem 1.4rem;
+      width: 240px;
+    }
+    .hcard-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: .75rem;
+    }
+    .hcard h4 { color: #fff; font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+    .hcard p { color: rgba(255,255,255,.55); font-size: .78rem; line-height: 1.5; }
+    .hcard-source {
+      margin-top: .75rem; font-size: .7rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--gold-lt);
+    }
+    .hcard:nth-child(1) { top: 0; left: 20px; animation: float1 6s ease-in-out infinite; }
+    .hcard:nth-child(2) { top: 130px; left: 180px; animation: float2 7s ease-in-out infinite; }
+    .hcard:nth-child(3) { top: 270px; left: 30px; animation: float1 8s ease-in-out infinite reverse; }
+
+    @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(-6px)} 50%{transform:translateY(8px)} }
+
+    /* ── SOURCES STRIP ── */
+    .sources-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.2rem 2rem;
+    }
+    .sources-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .sources-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+    .source-pill {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 100px; padding: .35rem .9rem;
+      font-size: .8rem; font-weight: 600; color: var(--deep);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .source-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; color: var(--text);
+      margin-bottom: 1rem; line-height: 1.25;
+    }
+    .section-lead {
+      color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* ── FILTER ── */
+    .filter-bar {
+      display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: .45rem 1rem; border-radius: 100px;
+      border: 1.5px solid var(--border);
+      font-size: .82rem; font-weight: 500; cursor: pointer;
+      background: var(--surface); color: var(--muted);
+      transition: all .18s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--deep); color: #fff; border-color: var(--deep);
+    }
+
+    /* ── ARTICLE GRID ── */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden;
+      transition: transform .22s, box-shadow .22s;
+      display: flex; flex-direction: column;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(10,77,92,.12);
+    }
+    .card-thumb {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .card-thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,77,92,.25));
+    }
+    .card-source-badge {
+      position: absolute; top: .75rem; right: .75rem;
+      background: rgba(255,255,255,.92);
+      border-radius: 6px; padding: .2rem .55rem;
+      font-size: .65rem; font-weight: 700; color: var(--deep);
+      letter-spacing: .05em; text-transform: uppercase;
+      z-index: 1;
+    }
+    .card-body { padding: 1.35rem 1.5rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .card-cat {
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: .5rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem; font-weight: 600;
+      color: var(--text); line-height: 1.4; margin-bottom: .6rem;
+    }
+    .card-excerpt { font-size: .84rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1.2rem; padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .card-date { font-size: .75rem; color: var(--muted); }
+    .card-read {
+      font-size: .78rem; font-weight: 600; color: var(--mid);
+      display: flex; align-items: center; gap: .3rem;
+      text-decoration: none; transition: color .2s;
+    }
+    .card-read:hover { color: var(--deep); }
+    .card-read::after { content: '→'; }
+
+    /* ── FEATURED (large card) ── */
+    .featured-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: auto auto; gap: 1.75rem;
+      margin-bottom: 3rem;
+    }
+    .featured-main { grid-row: 1 / 3; }
+    .featured-main .card-thumb { height: 260px; }
+    .featured-main .card-title { font-size: 1.3rem; }
+
+    /* ── PROCESS SECTION ── */
+    .process-section { background: var(--deep); }
+    .process-section .section-eyebrow { color: var(--gold-lt); }
+    .process-section .section-title { color: #fff; }
+    .process-section .section-lead { color: rgba(255,255,255,.6); }
+
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .process-step {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px; padding: 1.75rem;
+      position: relative;
+    }
+    .process-step::before {
+      content: attr(data-num);
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+      color: rgba(212,168,67,.5);
+    }
+    .step-icon {
+      font-size: 1.8rem; margin-bottom: 1rem;
+      display: block;
+    }
+    .step-title { color: #fff; font-size: .95rem; font-weight: 600; margin-bottom: .5rem; }
+    .step-desc { color: rgba(255,255,255,.55); font-size: .82rem; line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%; border-radius: 20px;
+      background: linear-gradient(135deg, var(--deep), var(--mid));
+      height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .about-accent {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--gold);
+      border-radius: 14px; padding: 1.5rem 2rem;
+      box-shadow: 0 12px 40px rgba(212,168,67,.3);
+    }
+    .about-accent-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--deep); display: block;
+    }
+    .about-accent-label { font-size: .78rem; font-weight: 600; color: rgba(10,77,92,.7); }
+
+    .about-content .section-title { margin-bottom: .75rem; }
+    .about-skills {
+      display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem;
+    }
+    .skill-tag {
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 8px; padding: .4rem .85rem;
+      font-size: .8rem; font-weight: 500; color: var(--deep);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--bg); border-top: 1px solid var(--border); }
+    .contact-box {
+      background: linear-gradient(135deg, var(--deep) 0%, #0D6A7D 100%);
+      border-radius: 24px; padding: 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .contact-box .section-title { color: #fff; margin-bottom: .75rem; }
+    .contact-box .section-lead { color: rgba(255,255,255,.65); margin-bottom: 1.75rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field {
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px; padding: .85rem 1rem;
+      color: #fff; font-size: .9rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color .2s;
+      width: 100%;
+    }
+    .form-field::placeholder { color: rgba(255,255,255,.4); }
+    .form-field:focus { border-color: var(--gold); }
+    textarea.form-field { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      background: var(--gold); color: var(--deep);
+      border: none; border-radius: 10px; padding: .85rem;
+      font-weight: 700; font-size: .95rem; cursor: pointer;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-submit:hover { opacity: .88; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text); color: rgba(255,255,255,.5);
+      padding: 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: .82rem;
+    }
+    footer .nav-brand .nav-name { font-size: 1rem; }
+    footer a { color: rgba(255,255,255,.55); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-cards { display: none; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .featured-main { grid-row: auto; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; }
+      nav .nav-links { display: none; }
+    }
+    @media(max-width: 560px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-box { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">М</div>
+    <span class="nav-name">MedUz</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#maqolalar">Maqolalar</a></li>
+    <li><a href="#jarayon">Jarayon</a></li>
+    <li><a href="#haqimda">Haqimda</a></li>
+    <li><a href="#aloqa">Aloqa</a></li>
+  </ul>
+  <button class="nav-cta">Yangi maqola →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="dna-rings" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="260" cy="260" r="240" stroke-width="1"/>
+    <circle cx="260" cy="260" r="190" stroke-width="1.5"/>
+    <circle cx="260" cy="260" r="140" stroke-width="1"/>
+    <circle cx="260" cy="260" r="90" stroke-width="2"/>
+    <circle cx="260" cy="260" r="40" stroke-width="2"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span></span> Ilm va Sog'liq</div>
+      <h1>Jahon tibbiyotini <em>o'zbek tilida</em> o'qing</h1>
+      <p class="hero-lead">
+        WHO, Harvard Medical School va Mayo Clinic kabi eng ishonchli manbalardan
+        tanlab olingan tibbiy bilimlar — aniq, tushunarli va bepul.
+      </p>
+      <div class="hero-actions">
+        <a href="#maqolalar" class="btn-primary">Maqolalarni ko'rish</a>
+        <a href="#haqimda" class="btn-ghost">Loyiha haqida</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Tarjima qilingan maqola</span></div>
+        <div class="stat"><span class="stat-num">8</span><span class="stat-label">Ishonchli manba</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Bepul va ochiq</span></div>
+      </div>
+    </div>
+
+    <div class="hero-cards">
+      <div class="hcard">
+        <div class="hcard-icon">🫀</div>
+        <h4>Yurak kasalliklari: profilaktika</h4>
+        <p>Yurakning sog'lig'ini saqlash uchun kundalik odatlar...</p>
+        <div class="hcard-source">Mayo Clinic</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🧬</div>
+        <h4>Diabet boshqaruvi bo'yicha yangi ko'rsatmalar</h4>
+        <p>WHO 2024 yangilangan qo'llanmasidan asosiy xulosalar...</p>
+        <div class="hcard-source">WHO</div>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">🧠</div>
+        <h4>Ruhiy salomatlik va stress</h4>
+        <p>Harvard tadqiqotlari asosida stressni boshqarish usullari...</p>
+        <div class="hcard-source">Harvard Med</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES STRIP -->
+<div class="sources-strip">
+  <div class="sources-inner">
+    <span class="sources-label">Manbalar</span>
+    <div class="source-pill"><span class="source-dot"></span>WHO</div>
+    <div class="source-pill"><span class="source-dot"></span>Harvard Medical School</div>
+    <div class="source-pill"><span class="source-dot"></span>Mayo Clinic</div>
+    <div class="source-pill"><span class="source-dot"></span>NIH</div>
+    <div class="source-pill"><span class="source-dot"></span>CDC</div>
+    <div class="source-pill"><span class="source-dot"></span>Lancet</div>
+    <div class="source-pill"><span class="source-dot"></span>NEJM</div>
+  </div>
+</div>
+
+<!-- ARTICLES -->
+<section id="maqolalar">
+  <div class="section-inner">
+    <div class="section-eyebrow">So'nggi maqolalar</div>
+    <h2 class="section-title">Tarjima qilingan bilimlar</h2>
+    <p class="section-lead">Har bir maqola asl manba bilan birga chop etiladi — siz har doim original manba bilan solishtira olasiz.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">Barchasi</button>
+      <button class="filter-btn">Yurak va qon tomir</button>
+      <button class="filter-btn">Ruhiy salomatlik</button>
+      <button class="filter-btn">Ovqatlanish</button>
+      <button class="filter-btn">Bolalar salomatligi</button>
+      <button class="filter-btn">Onkologiya</button>
+    </div>
+
+    <div class="featured-grid">
+      <!-- FEATURED MAIN -->
+      <div class="article-card featured-main">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#0A4D5C,#1A7A8A);">
+          🫀
+          <div class="card-source-badge">Mayo Clinic</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Yurak va qon tomir</div>
+          <div class="card-title">Gipertoniyani boshqarish: mutaxassislar tavsiyalari va kundalik hayot o'zgarishlari</div>
+          <div class="card-excerpt">Arterial bosimni nazorat qilish nafaqat dori-darmonlar, balki ovqatlanish tartibi, jismoniy faollik va stress boshqaruvi orqali ham mumkin. Mayo Clinic mutaxassislari eng samarali usullarni tavsiya qilmoqda...</div>
+          <div class="card-meta">
+            <span class="card-date">12 May 2025</span>
+            <a href="#" class="card-read" onclick="openModal('modal1');return false;">O'qish</a>
+          </div>
+        </div>
+      </div>
+      <!-- SMALL 1 -->
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#1A3A5C,#2A5A8A);">
+          🧠
+          <div class="card-source-badge">Harvard Med</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Ruhiy salomatlik</div>
+          <div class="card-title">Depressiyaning 7 ta belgisi va qachon shifokorga murojaat qilish kerak</div>
+          <div class="card-excerpt">Harvard tadqiqotchilarining oxirgi ma'lumotlariga ko'ra, depressiyaning erta belgilarini tanish hayot sifatini sezilarli oshiradi...</div>
+          <div class="card-meta">
+            <span class="card-date">8 May 2025</span>
+            <a href="#" class="card-read" onclick="openModal('modal2');return false;">O'qish</a>
+          </div>
+        </div>
+      </div>
+      <!-- SMALL 2 -->
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#2A4A2A,#3A7A3A);">
+          🥗
+          <div class="card-source-badge">WHO</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Ovqatlanish</div>
+          <div class="card-title">Sog'lom ovqatlanish: WHO ning 2024 yangilangan ko'rsatmalari</div>
+          <div class="card-excerpt">Jahon sog'liqni saqlash tashkiloti muvozanatli ovqatlanish bo'yicha yangi tavsiyalar chiqardi. Kundalik kaloriya miqdori va to'yimli moddalar...</div>
+          <div class="card-meta">
+            <span class="card-date">3 May 2025</span>
+            <a href="#" class="card-read" onclick="openModal('modal3');return false;">O'qish</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGULAR GRID -->
+    <div class="articles-grid">
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#2A4A2A,#3A7A3A);">
+          🥗
+          <div class="card-source-badge">Nutritsiologiya</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Ovqatlanish</div>
+          <div class="card-title">Sog'lom hayot kaliti: Dunyo e'tirof etgan eng foydali parhezlar</div>
+          <div class="card-excerpt">O'rta Yer dengizi parhezi, DASH, MIND va Skandinaviya parhezi — dunyo olimlari tomonidan tasdiqlangan to'rtta ovqatlanish tizimi. Ularning barchasi ko'proq o'simlik mahsulotlari, sog'lom yog'lar va minimal shakarni tavsiya qiladi.</div>
+          <div class="card-meta">
+            <span class="card-date">27 Iyun 2025</span>
+            <a href="#" class="card-read" onclick="openModal('modal7');return false;">O'qish</a>
+          </div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#5C2A0A,#8A4A1A);">
+          🧬
+          <div class="card-source-badge">NIH</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Genetika</div>
+          <div class="card-title">2-tur diabet: genetik omillar va profilaktika imkoniyatlari</div>
+          <div class="card-excerpt">NIH tadqiqoti diabetning genetik sabablari haqida yangi ma'lumotlar keltiradi va kasallikdan qochish yo'llarini tushuntiradi.</div>
+          <div class="card-meta"><span class="card-date">28 Apr 2025</span><a href="#" class="card-read" onclick="openModal('modal4');return false;">O'qish</a></div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#2A0A5C,#4A2A8A);">
+          😴
+          <div class="card-source-badge">CDC</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Yashash tarzi</div>
+          <div class="card-title">Uyqu va immunitet: yetarli uyqu nima uchun muhim?</div>
+          <div class="card-excerpt">CDC tadqiqotiga ko'ra, kuniga 7-9 soat uyqu immunitet tizimini 40% gacha kuchaytiradi va surunkali kasalliklar xavfini kamaytiradi.</div>
+          <div class="card-meta"><span class="card-date">22 Apr 2025</span><a href="#" class="card-read" onclick="openModal('modal5');return false;">O'qish</a></div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#0A3A2A,#1A6A5A);">
+          🍼
+          <div class="card-source-badge">Mayo Clinic</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Bolalar salomatligi</div>
+          <div class="card-title">0-2 yoshli bolalarda to'g'ri ovqatlantirish usullari</div>
+          <div class="card-excerpt">Mayo Clinic mutaxassislari chaqaloq va go'daklar uchun ovqatlantirish muddatlari, miqdori va mahsulotlar to'g'risida batafsil ko'rsatmalar beradi.</div>
+          <div class="card-meta"><span class="card-date">15 Apr 2025</span><a href="#" class="card-read" onclick="openModal('modal6');return false;">O'qish</a></div>
+        </div>
+      </div>
+
+      <!-- YANGI MAQOLA: Qishki sayr -->
+      <div class="article-card">
+        <div class="card-thumb" style="background:linear-gradient(135deg,#0A2A4D,#1A5A8A);">
+          🏔️
+          <div class="card-source-badge">Harvard Health</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">Yashash tarzi</div>
+          <div class="card-title">Qishki sayr: Sehrli sarguzashtmi yoki azob?</div>
+          <div class="card-excerpt">Qishki tabiatda sayr qilish yozgidan butunlay farq qiladi. Harvard Women's Health Watch muharriri xavfsiz va qulay qishki sayohat uchun muhim maslahatlarni baham ko'radi.</div>
+          <div class="card-meta"><span class="card-date">28 Iyun 2025</span><a href="#" class="card-read" onclick="openModal('modal8');return false;">O'qish</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="jarayon">
+  <div class="section-inner">
+    <div class="section-eyebrow">Metodologiya</div>
+    <h2 class="section-title">Har bir maqola qanday tayyorlanadi?</h2>
+    <p class="section-lead">Sifat va aniqlik eng birinchi o'rinda. Har bir tarjima quyidagi bosqichlardan o'tadi.</p>
+    <div class="process-grid">
+      <div class="process-step" data-num="01">
+        <span class="step-icon">🔍</span>
+        <div class="step-title">Manba tanlash</div>
+        <div class="step-desc">Faqat peer-reviewed yoki WHO/CDC/NIH tomonidan tasdiqlangan maqolalar tanlanadi. Ishonchsiz manbalar rad etiladi.</div>
+      </div>
+      <div class="process-step" data-num="02">
+        <span class="step-icon">📝</span>
+        <div class="step-title">Tibbiy tarjima</div>
+        <div class="step-desc">Tibbiy atamalar to'g'ri tarjima qilinadi, kerak bo'lganda izoh qo'shiladi. Murakkab tushunchalar oddiy tilda tushuntiriladi.</div>
+      </div>
+      <div class="process-step" data-num="03">
+        <span class="step-icon">✅</span>
+        <div class="step-title">Tekshiruv</div>
+        <div class="step-desc">Tarjima asl manba bilan solishtirilib, tibbiy ma'no to'g'riligiga ishonch hosil qilinadi.</div>
+      </div>
+      <div class="process-step" data-num="04">
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Nashr va manba</div>
+        <div class="step-desc">Har bir maqolada asl manba havolasi keltiriladi. O'quvchi xohlagan payt aslini o'qiy oladi.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="haqimda">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img">👨‍🎓</div>
+        <div class="about-accent">
+          <span class="about-accent-num">IELTS 7.0</span>
+          <span class="about-accent-label">Ingliz tili darajasi</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-eyebrow">Loyiha muallifi haqida</div>
+        <h2 class="section-title">Kimyo, biologiya va tibbiyot — o'zbek tilida</h2>
+        <p class="section-lead" style="margin-bottom:1rem;">
+          Men kimyo va biologiya o'quvchisiman. IELTS 7.0 ball bilan ingliz tilida ilmiy adabiyotlarni erkin o'qiyman. Jahon tibbiyotining eng so'nggi yutuqlarini o'zbek tilida ommaga yetkazish — mening asosiy maqsadim.
+        </p>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.7;">
+          Kimyo va biologiya bilimlarim tibbiy maqolalarni to'g'ri va aniq tarjima qilishga yordam beradi. Murakkab ilmiy atamalar, molekulyar jarayonlar va anatomik tushunchalar — bularning barchasini sodda va tushunarli tilda yozaman. Maqsadim: har bir o'zbek o'z ona tilida sifatli tibbiy bilim olsin.
+        </p>
+        <div class="about-skills">
+          <span class="skill-tag">IELTS 7.0</span>
+          <span class="skill-tag">Kimyo o'quvchisi</span>
+          <span class="skill-tag">Biologiya o'quvchisi</span>
+          <span class="skill-tag">Tibbiy tarjima</span>
+          <span class="skill-tag">WHO ko'rsatmalari</span>
+          <span class="skill-tag">Ilmiy maqola tahlili</span>
+          <span class="skill-tag">Science communication</span>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <a href="https://t.me/Just_Azizbek_7" target="_blank" style="display:inline-flex;align-items:center;gap:.6rem;background:#0A4D5C;color:#fff;padding:.65rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s;" onmouseover="this.style.opacity='.8'" onmouseout="this.style.opacity='1'">
+            ✈️ Telegram: @Just_Azizbek_7
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="aloqa">
+  <div class="section-inner">
+    <div class="contact-box">
+      <div>
+        <div class="section-eyebrow" style="color:var(--gold-lt);">Aloqa</div>
+        <h2 class="section-title">Hamkorlik yoki taklif?</h2>
+        <p class="section-lead">Sog'liqni saqlash sohasidagi mutaxassislar, tarjimonlar va jurnalistlar bilan hamkorlik qilishdan mamnun bo'laman.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="mailto:info@meduz.uz" class="btn-primary" style="font-size:.85rem;">📧 Email yuborish</a>
+          <a href="#" class="btn-ghost" style="font-size:.85rem;">Telegram kanal</a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <input class="form-field" type="text" placeholder="Ismingiz" />
+          <input class="form-field" type="email" placeholder="Email manzilingiz" />
+        </div>
+        <input class="form-field" type="text" placeholder="Mavzu" />
+        <textarea class="form-field" placeholder="Xabaringizni yozing..."></textarea>
+        <button class="btn-submit">Yuborish →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo" style="width:28px;height:28px;font-size:.85rem;">М</div>
+    <span class="nav-name" style="color:#fff;">MedUz</span>
+  </a>
+  <span>© 2025 MedUz. Barcha huquqlar himoyalangan.</span>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#">Maxfiylik siyosati</a>
+    <a href="#">Manbalardagi havolalar</a>
+    <a href="#">Telegram</a>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<style>
+  .modal-overlay {
+    display:none; position:fixed; inset:0; z-index:999;
+    background:rgba(10,30,40,.7); backdrop-filter:blur(4px);
+    overflow-y:auto; padding:2rem 1rem;
+  }
+  .modal-overlay.open { display:flex; align-items:flex-start; justify-content:center; }
+  .modal-box {
+    background:#fff; border-radius:20px;
+    max-width:760px; width:100%; padding:2.5rem;
+    position:relative; margin:auto;
+  }
+  .modal-close {
+    position:absolute; top:1.2rem; right:1.2rem;
+    background:var(--bg); border:none; border-radius:50%;
+    width:36px; height:36px; font-size:1.1rem;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); transition:background .2s;
+  }
+  .modal-close:hover { background:var(--border); }
+  .modal-cat { font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--mid); margin-bottom:.5rem; }
+  .modal-title { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--text); line-height:1.3; margin-bottom:.5rem; }
+  .modal-meta { font-size:.8rem; color:var(--muted); margin-bottom:1.5rem; padding-bottom:1.2rem; border-bottom:1px solid var(--border); }
+  .modal-body { font-size:.95rem; line-height:1.8; color:var(--text); }
+  .modal-body p { margin-bottom:1rem; }
+  .modal-body h3 { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:600; color:var(--deep); margin:1.5rem 0 .5rem; }
+  .modal-body ul { padding-left:1.2rem; margin-bottom:1rem; }
+  .modal-body ul li { margin-bottom:.4rem; }
+  .modal-body .highlight { background:rgba(10,77,92,.06); border-left:3px solid var(--mid); padding:.75rem 1rem; border-radius:0 8px 8px 0; margin:1rem 0; }
+  .modal-source { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border); font-size:.8rem; color:var(--muted); }
+</style>
+
+<!-- MODAL 7: Parhezlar (sizning maqolangiz) -->
+<div class="modal-overlay" id="modal7" onclick="if(event.target===this)closeModal('modal7')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal7')">✕</button>
+    <div class="modal-cat">Ovqatlanish</div>
+    <h2 class="modal-title">Sog'lom hayot kaliti: Dunyo e'tirof etgan eng foydali parhezlar</h2>
+    <div class="modal-meta">📅 27 Iyun 2025 &nbsp;·&nbsp; ✍️ Azizbek &nbsp;·&nbsp; 🕐 5 daqiqa o'qish</div>
+    <div class="modal-body">
+      <p>Tibbiyot va nutritsiologiya olamida hamma uchun birdek mos keladigan yagona "eng mukammal parhez" mavjud emas. Biroq, dunyo olimlari va parhezshunoslari tomonidan yuqori baholangan, inson salomatligini tiklash va umrni uzaytirishga xizmat qiladigan bir nechta ovqatlanish tizimlari bor.</p>
+      <p>Ushbu parhezlar turli madaniyatlarga mansub bo'lsa-da, ularning barchasini birlashtirib turadigan umumiy jihatlar mavjud: ko'proq o'simliklar dunyosiga mansub mahsulotlar, sog'lom yog'lar, minimal darajadagi tuz va shakar hamda tabiiylik. Ular G'arb dunyosiga xos bo'lgan yarim tayyor va o'ta qayta ishlangan (fast-fud) taomlardan butunlay voz kechishni targ'ib qiladi.</p>
+
+      <h3>1. O'rta Yer dengizi parhezi (Mediterranean Diet)</h3>
+      <p>Bu parhez O'rta Yer dengizi atrofida yashovchi xalqlarning an'anaviy taomlanish madaniyatiga asoslangan.</p>
+      <ul>
+        <li><strong>Asosiy mahsulotlar:</strong> Yangi meva va sabzavotlar, dukkaklilar (loviya, noxat), yong'oqlar va butun donli ekinlar.</li>
+        <li><strong>Yog' manbai:</strong> Asosiy pishirish yog'i sifatida faqat zaytun yog'idan foydalaniladi.</li>
+        <li><strong>Me'yorda iste'mol qilinadi:</strong> Yogurt, pishloq, parranda go'shti va baliq.</li>
+        <li><strong>Cheklovlar:</strong> Qizil go'sht va shakarli mahsulotlar juda kam miqdorda eyiladi.</li>
+      </ul>
+      <div class="highlight">💡 <strong>Foydasi:</strong> Yurak kasalliklari, qandli diabet, depressiya va saratonning ayrim turlari xavfini sezilarli darajada kamaytiradi.</div>
+
+      <h3>2. DASH parhezi (Gipertoniyani to'xtatish uchun parhez)</h3>
+      <p>DASH parhezi shifokorlar va ekspertlar tomonidan maxsus yurak-qon tomir tizimini himoya qilish uchun ishlab chiqilgan. Tarkibida xolesterin va to'yingan yog'lar juda kam. Aksincha, qon bosimini tushirishga yordam beruvchi magniy, kalsiy, kaliy va kletchatkaga boy.</p>
+      <div class="highlight">💡 <strong>Foydasi:</strong> Qon bosimini me'yorlashtiradi va yurak etishmovchiligi xavfini kamaytiradi.</div>
+
+      <h3>3. MIND parhezi (Miya salomatligi uchun)</h3>
+      <p>MIND parhezi — O'rta Yer dengizi va DASH parhezlarining eng yaxshi jihatlarini o'zida jamlagan gibrid tizimdir. Bu yerda ko'katlar (ismaloq, salat bargi) va rezavor mevalarga (qorag'at, qulupnay) juda katta urg'u beriladi.</p>
+      <div class="highlight">💡 <strong>Foydasi:</strong> Altsgeymer kasalligi va demensiyaning oldini oladi, qarish jarayonida miya funksiyalarini saqlab qoladi.</div>
+
+      <h3>4. Skandinaviya (Nordik) parhezi</h3>
+      <p>Shimoliy Evropa xalqlarining ovqatlanish odatlariga asoslangan ushbu parhez so'nggi yillarda vazn tashlash va salomatlikni tiklashda juda ommalashdi. Baliq, olma, nok, javdar va suli kabi butun donlar hamda sovuq iqlimda o'suvchi sabzavotlar asosini tashkil etadi.</p>
+      <div class="highlight">💡 <strong>Foydasi:</strong> Ortiqcha vazndan xalos etadi va insult xavfini kamaytiradi.</div>
+
+      <h3>Xulosa: Ularni nima birlashtiradi?</h3>
+      <p>Ushbu parhezlarning barchasi uchta oltin qoidaga tayanadi: yurak uchun foydali; tabiiy va qayta ishlanmagan mahsulotlardan iborat; ko'p miqdorda o'simlikka asoslangan taomlarni o'z ichiga oladi.</p>
+      <p>Sog'lom bo'lish va ortiqcha vazndan xalos bo'lish uchun qat'iy va och qoldiruvchi parhezlar ortidan quvish shart emas. Ko'proq ko'kat, zaytun yog'i, baliq, kamroq shakar va tuz — kundalik hayotingizga tatbiq etishning o'ziyoq uzoq va baxtli umr ko'rishingiz uchun mustahkam poydevor bo'la oladi.</p>
+    </div>
+    <div class="modal-source">📌 Manba: Nutritsiologiya va tibbiyot adabiyotlari asosida tuzilgan | Muallif: Azizbek</div>
+  </div>
+</div>
+
+<!-- MODAL 1: Gipertoniya -->
+<div class="modal-overlay" id="modal1" onclick="if(event.target===this)closeModal('modal1')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal1')">✕</button>
+    <div class="modal-cat">Yurak va qon tomir</div>
+    <h2 class="modal-title">Gipertoniyani boshqarish: mutaxassislar tavsiyalari</h2>
+    <div class="modal-meta">📅 12 May 2025 &nbsp;·&nbsp; 📌 Mayo Clinic</div>
+    <div class="modal-body">
+      <p>Arterial bosimni nazorat qilish nafaqat dori-darmonlar, balki ovqatlanish tartibi, jismoniy faollik va stress boshqaruvi orqali ham mumkin.</p>
+          </div>
+     <div class="modal-body">
+  <p>Gipertoniya, ya’ni yuqori qon bosimi, ko‘pincha sezilmaydi, lekin yurak, miya va buyraklarga katta zarar yetkazishi mumkin. Mayo Clinic ma’lumotiga ko‘ra, hayot tarzi o‘zgarishlari qon bosimini pasaytirishda muhim rol o‘ynaydi.</p>
+
+  <h3>Nimalar yordam beradi?</h3>
+  <ul>
+    <li>Tuzni kamaytirish.</li>
+    <li>Sog‘lom ovqatlanish.</li>
+    <li>Muntazam jismoniy faollik.</li>
+    <li>Vaznni nazorat qilish.</li>
+    <li>Spirtli ichimliklarni cheklash.</li>
+    <li>Stressni boshqarish.</li>
+  </ul>
+
+  <p>Mayo Clinic yuqori qon bosimini dori-darmonsiz nazorat qilish uchun hayot tarzi o‘zgarishlarini tavsiya qiladi. Ayniqsa DASH kabi ovqatlanish uslubi qon bosimini tushirishga yordam berishi mumkin.</p>
+
+  <h3>Nega buni e’tiborsiz qoldirmaslik kerak?</h3>
+  <p>Qon bosimi uzoq vaqt yuqori bo‘lsa, yurak xuruji va insult xavfi oshadi. Shuning uchun muntazam o‘lchash va erta chora ko‘rish juda muhim.</p>
+
+  <p>Gipertoniya bilan kurashish ko‘pincha katta qadamlar emas, balki doimiy kichik odatlardan boshlanadi.</p>
+</div>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 2: Depressiya -->
+<div class="modal-overlay" id="modal2" onclick="if(event.target===this)closeModal('modal2')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal2')">✕</button>
+    <div class="modal-cat">Ruhiy salomatlik</div>
+    <h2 class="modal-title">Depressiyaning 7 ta belgisi</h2>
+    <div class="modal-meta">📅 8 May 2025 &nbsp;·&nbsp; 📌 Harvard Medical School</div>
+       <div class="modal-body">
+  <p>Depressiya oddiy kayfiyat tushishi emas. Bu odamning fikrlashi, his qilishi, uyqusi, ishtahasi va kundalik hayotiga ta’sir qiladigan jiddiy holat bo‘lib, ko‘pincha vaqtida tanilmasa, asta-sekin kuchayib boradi.</p>
+
+  <h3>Eng ko‘p uchraydigan belgilar</h3>
+  <ul>
+    <li>Doimiy tushkun kayfiyat.</li>
+    <li>Oldin yoqadigan ishlar endi qiziq emasligi.</li>
+    <li>Ishtaha kamayishi yoki ortishi.</li>
+    <li>Uyqusizlik yoki ortiqcha uxlash.</li>
+    <li>Tez charchash, kuch yetishmasligi.</li>
+    <li>O‘zini keraksiz yoki aybdordek his qilish.</li>
+    <li>Diqqat jamlay olmaslik va qaror qabul qilish qiyinlashishi.</li>
+  </ul>
+
+  <p>Harvard Health ma’lumotiga ko‘ra, depressiya belgilariga faqat qayg‘u emas, balki tana og‘riqlari, shaxsiy gigiyenaga beparvolik, asabiylik, ichiga tortilish va xavfli xatti-harakatlar ham kirishi mumkin. Ayniqsa, agar bu belgilar 2 haftadan ko‘proq davom etsa, mutaxassisga murojaat qilish muhim.</p>
+
+  <h3>Qachon yordam kerak?</h3>
+  <p>Agar odamda o‘ziga zarar yetkazish, yashashni istamaslik yoki o‘z joniga qasd haqida fikrlar paydo bo‘lsa, bu shoshilinch yordam talab qiladi. Bunday vaziyatda yaqin insonlar bilan gaplashish va psixolog yoki shifokorga tezda murojaat qilish kerak.</p>
+
+  <p>Depressiya davolanadi. Erta aniqlash esa tiklanish jarayonini ancha osonlashtiradi.</p>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 3: WHO ovqatlanish -->
+<div class="modal-overlay" id="modal3" onclick="if(event.target===this)closeModal('modal3')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal3')">✕</button>
+    <div class="modal-cat">Ovqatlanish</div>
+    <h2 class="modal-title">Sog'lom ovqatlanish: WHO ning 2024 ko'rsatmalari</h2>
+    <div class="modal-meta">📅 3 May 2025 &nbsp;·&nbsp; 📌 WHO</div>
+        <div class="modal-body">
+  <p>Sog‘lom ovqatlanish — bu faqat ozish emas, balki tana va miya sog‘lig‘ini uzoq muddat saqlashdir. WHO ma’lumotiga ko‘ra, muvozanatli ovqatlanish diabet, yurak kasalligi, insult va ayrim saraton turlari xavfini kamaytiradi.</p>
+
+  <h3>Sog‘lom ovqatlanishning 4 tamoyili</h3>
+  <ul>
+    <li>Yetarlilik.</li>
+    <li>Muvozanat.</li>
+    <li>Me’yor.</li>
+    <li>Turfa xillik.</li>
+  </ul>
+
+  <h3>Nimalarga e’tibor berish kerak?</h3>
+  <p>WHO tavsiyalariga ko‘ra, kundalik ovqatda ko‘proq meva, sabzavot, dukkakli mahsulotlar va butun donlar bo‘lishi kerak. 10 yoshdan kattalar uchun kuniga kamida 400 gramm meva-sabzavot iste’moli tavsiya etiladi.</p>
+
+  <p>Shakarni kamaytirish juda muhim. WHO erkin shakar miqdorini kunlik energiyaning 10 foizidan kamroq, imkon bo‘lsa 5 foizdan ham kamroq saqlashni tavsiya qiladi. Tuz ham cheklanishi kerak: kattalar uchun kuniga 5 grammdan oshmasligi kerak.</p>
+
+  <h3>Nimalarni kamaytirish kerak?</h3>
+  <ul>
+    <li>Juda qayta ishlangan mahsulotlar.</li>
+    <li>Shirin ichimliklar.</li>
+    <li>Trans-yog‘lar.</li>
+    <li>Tuz va shakar ko‘p bo‘lgan gazaklar.</li>
+  </ul>
+
+  <p>Sog‘lom ovqatlanish murakkab qoidalar emas, balki har kuni takrorlanadigan kichik to‘g‘ri tanlovlardir.</p>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 4: Diabet -->
+<div class="modal-overlay" id="modal4" onclick="if(event.target===this)closeModal('modal4')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal4')">✕</button>
+    <div class="modal-cat">Genetika</div>
+    <h2 class="modal-title">2-tur diabet: genetik omillar va profilaktika</h2>
+    <div class="modal-meta">📅 28 Apr 2025 &nbsp;·&nbsp; 📌 NIH</div>
+        <div class="modal-body">
+  <p>2-tip diabet ko‘pincha sekin rivojlanadi va dastlab bilinmaydi. Ammo yaxshi xabar shuki, ko‘p hollarda uning xavfini kamaytirish mumkin. NIDDK ma’lumotiga ko‘ra, vazn kamaytirish, ko‘proq harakat qilish va sog‘lom ovqatlanish bu borada juda muhim.</p>
+
+  <h3>Asosiy profilaktika</h3>
+  <ul>
+    <li>Ortiqcha vazn bo‘lsa, asta-sekin kamaytirish.</li>
+    <li>Haftalik jismoniy faollikni oshirish.</li>
+    <li>Kam kaloriyali va kam yog‘li ovqatlarga o‘tish.</li>
+    <li>Shirin ichimliklarni cheklash.</li>
+    <li>Qon shakarini muntazam tekshirtirish.</li>
+  </ul>
+
+  <p>NIDDK ta’kidlashicha, ozgina vazn yo‘qotish ham 2-tip diabet xavfini kamaytirishi mumkin. Ayniqsa oilasida diabet bo‘lganlar, kam harakat qiladiganlar va ortiqcha vaznli odamlar ko‘proq ehtiyot bo‘lishi kerak.</p>
+
+  <h3>Qanday ovqatlar foydali?</h3>
+  <ul>
+    <li>Sabzavotlar.</li>
+    <li>Mevalar.</li>
+    <li>Butun donlar.</li>
+    <li>Loviya va dukkaklilar.</li>
+    <li>Baliq va yog‘siz oqsil manbalari.</li>
+  </ul>
+
+  <p>2-tip diabetning oldini olish — bu bir kunlik emas, balki kundalik odatlarni to‘g‘rilash jarayonidir.</p>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 5: Uyqu -->
+<div class="modal-overlay" id="modal5" onclick="if(event.target===this)closeModal('modal5')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal5')">✕</button>
+    <div class="modal-cat">Yashash tarzi</div>
+    <h2 class="modal-title">Uyqu va immunitet</h2>
+    <div class="modal-meta">📅 22 Apr 2025 &nbsp;·&nbsp; 📌 CDC</div>
+        <div class="modal-body">
+  <p>Uyqu — organizmni tiklaydigan tabiiy jarayon. CDC ma’lumotiga ko‘ra, uyqu sog‘liqning muhim qismi bo‘lib, yetarli uyqu odamning umumiy holatiga bevosita ta’sir qiladi.</p>
+
+  <h3>Nega uyqu muhim?</h3>
+  <p>Uyqu vaqtida organizm tiklanadi, miya ma’lumotlarni qayta ishlaydi va immun tizimi ham muvozanatda ishlaydi. Agar uyqu yetishmasa, tana stressga ko‘proq sezgir bo‘lib qolishi mumkin.</p>
+
+  <h3>Sog‘lom uyqu uchun tavsiyalar</h3>
+  <ul>
+    <li>Har kuni bir xil vaqtda uxlash.</li>
+    <li>Kechasi ekranlardan uzoqlashish.</li>
+    <li>Kofeinli ichimliklarni kechqurun ichmaslik.</li>
+    <li>Xona qorong‘i va tinch bo‘lishi.</li>
+    <li>Yetarli uyqu rejimini saqlash.</li>
+  </ul>
+
+  <p>Ko‘p odamlar uyquni ikkinchi darajali deb o‘ylaydi, lekin u immunitet, kayfiyat va diqqat uchun juda muhim. CDC uyqu gigiyenasiga e’tibor berishni tavsiya qiladi.</p>
+
+  <p>Agar uyqusizlik uzoq davom etsa, bu shunchaki charchoq emas, balki jiddiy muammo belgisi bo‘lishi mumkin.</p>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 6: Bolalar -->
+<div class="modal-overlay" id="modal6" onclick="if(event.target===this)closeModal('modal6')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal6')">✕</button>
+    <div class="modal-cat">Bolalar salomatligi</div>
+    <h2 class="modal-title">0-2 yoshli bolalarda to'g'ri ovqatlantirish</h2>
+    <div class="modal-meta">📅 15 Apr 2025 &nbsp;·&nbsp; 📌 Mayo Clinic</div>
+        <div class="modal-body">
+  <p>Hayotning ilk 2 yili bola rivojlanishidagi eng muhim davrlardan biridir. WHO ma’lumotiga ko‘ra, aynan shu davrda to‘g‘ri ovqatlanish bolaning o‘sishi va aqliy rivojlanishini yaxshilaydi.</p>
+
+  <h3>Asosiy qoidalar</h3>
+  <ul>
+    <li>Tug‘ilgandan keyingi dastlabki 6 oyda faqat ona suti berish.</li>
+    <li>2 yoshgacha va undan keyin ham emizishni davom ettirish.</li>
+    <li>6 oydan boshlab qo‘shimcha ovqatlarni boshlash.</li>
+    <li>Ovqatlarga tuz va shakar qo‘shmaslik.</li>
+  </ul>
+
+  <h3>Qo‘shimcha ovqatda nimalar bo‘lishi kerak?</h3>
+  <ul>
+    <li>Mevalar.</li>
+    <li>Sabzavotlar.</li>
+    <li>Go‘sht, baliq yoki tuxum.</li>
+    <li>Dukkaklilar.</li>
+    <li>Yoshi mos, xavfsiz va to‘yimli ovqatlar.</li>
+  </ul>
+
+  <p>WHO qo‘shimcha ovqatlarda shirin ichimliklar, ko‘p tuz, shakar va trans-yog‘lardan qochishni tavsiya qiladi. Bolaning ovqatlanishi nafaqat ochlikni qondiradi, balki uning kelajakdagi sog‘lig‘iga ham ta’sir qiladi.</p>
+
+  <p>To‘g‘ri ovqatlantirish — bu bola uchun qo‘yilgan eng yaxshi boshlang‘ich sarmoyadir.</p>
+</div>
+  </div>
+</div>
+
+<!-- MODAL 8: Qishki sayr -->
+<div class="modal-overlay" id="modal8" onclick="if(event.target===this)closeModal('modal8')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modal8')">✕</button>
+    <div class="modal-cat">Yashash tarzi</div>
+    <h2 class="modal-title">Qishki sayr: Sehrli sarguzashtmi yoki azob?</h2>
+    <div class="modal-meta">📅 28 Iyun 2025 &nbsp;·&nbsp; 📌 Harvard Women's Health Watch</div>
+    <div class="modal-body">
+      <p>Qishning o'rtalariga kelib, uydan chiqmay o'tirish zerikishga aylanib qolsa, toza qishki havoda sayr qilishdan ko'ra yaxshiroq chora bormi? Qishki tabiat o'zining sokinligi va go'zalligi bilan kishini rom etadi — ammo sovuq va qorli landshaft bo'ylab yurish yozgi sayrga umuman o'xshamaydi.</p>
+
+      <h3>Birinchi navbatda xavfsizlik!</h3>
+      <p>Qish mavsumida sayohat qilish mutlaqo boshqacha tayyorgarlikni talab etadi. Ayniqsa, yoningizda katta yoshlilar yoki yosh bolalar bo'lsa, xavfsizlik ikki karra muhim. To'g'ri kiyim, kerakli anjomlar va psixologik tayyorgarlik — bularning barchasi zarur.</p>
+
+      <h3>Rejalashtirish va tayyorgarlik</h3>
+      <p>Guruhdagi odamlarning jismoniy tayyorgarligi har xil bo'lsa, marshrutni oldindan puxta rejalashtiring. Yoshi ulug' insonlar va kichik bolalar sovuqqa ta'sirchan bo'ladi; sovuq havoda harakatlanish yurakka ko'proq og'irlik tushiradi. Yo'nalishni guruhdagi eng zaif ishtirokchining imkoniyatlariga qarab tanlang.</p>
+
+      <p>Yo'lga chiqishdan oldin ob-havoni tekshiring, telefon aloqasi ishlashini aniqlang va sayohatga chiqmayotgan birortaga qaysi yo'nalish bo'ylab ketayotganingizni va qachon qaytishingizni aytib keting.</p>
+
+      <h3>Qishki sayrda nima kiyish kerak?</h3>
+      <ul>
+        <li><strong>Qatlam-qatlam kiyining:</strong> Bitta qalin kiyim o'rniga bir nechta yupqaroq kiyimlarni ustma-ust kiyish afzal. Terini quruq tutuvchi termoiuslar, ustidan issiqlik saqlaydi va namlik o'tkazmaydi.</li>
+        <li><strong>Bosh, qo'l va oyoqlarni asrang:</strong> Jun telpak, qalin qo'lqop va ikki qavat paypoq. Zaxira paypoq va qo'lqop albatta sumkada bo'lsin.</li>
+        <li><strong>Poyabzal:</strong> Suv o'tkazmaydigan va sirpanmaydigan tishli taglik bo'lishi shart.</li>
+        <li><strong>Quyoshdan himoya:</strong> Qishda ham, ayniqsa qordan aks etgan quyosh nurlari terini osongina kuydirib yuboradi.</li>
+      </ul>
+
+      <h3>Sumkangizda bo'lishi shart bo'lgan 4 narsa</h3>
+      <ul>
+        <li><strong>Zaxira oziq-ovqat va suv:</strong> Sovuqda yurish ko'proq kaloriya talab qiladi. Yong'oq, quritilgan meva, energetik barlar va termosda issiq ichimlik oling.</li>
+        <li><strong>Birinchi yordam qutichasi:</strong> Bint va issiqlik saqlovchi folga adyol zarur. Havo harorati noldan yuqori bo'lsa ham, gipotermiya (muzlash) xavfi mavjud — qaltirash, chalkashish yoki holsizlik belgilarini sezsangiz, zudlik bilan yordam bering.</li>
+        <li><strong>Yorug'lik manbasi:</strong> Sayohatni qorong'u tushmasdan tugatishga harakat qiling, ammo boshga taqiladigan fonar yoki chiroq albatta bo'lsin.</li>
+        <li><strong>Navigatsiya va aloqa:</strong> Telefoningizni to'liq quvvatlang (sovuqda batareya tez o'chadi), yoningizga xarita, kompas yoki powerbank oling.</li>
+      </ul>
+
+      <p>Qishki sayr — to'g'ri tayyorlanilsa, unutilmas tajribaga aylanadi. "Yomon ob-havo yo'q, noto'g'ri tanlangan kiyim bor," degan gapni yodda saqlang.</p>
+
+      <p style="font-size:.85rem;color:#6B7E85;margin-top:1.5rem;">📌 Manba: Harvard Women's Health Watch. Muallif: Morin Salamon. Tibbiy ko'rik: Govard E. Levin, Harvard Health Publishing bosh tibbiy muharriri.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
